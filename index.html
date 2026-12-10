@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATOM 400G Switch — 互動 3D 展示</title>
+<style>
+  :root { --bg:#0d0e11; --panel:#16181d; --line:#262932; --text:#e8e9ec; --muted:#9aa0ab; --accent:#ff6a00; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.6; }
+  header { max-width:1100px; margin:0 auto; padding:36px 20px 8px; }
+  h1 { font-size:28px; letter-spacing:.5px; }
+  h1 .sub { color:var(--accent); }
+  .tag { display:inline-block; margin-top:8px; padding:2px 10px; border:1px solid var(--accent); color:var(--accent); border-radius:20px; font-size:12px; }
+  header p { color:var(--muted); margin-top:10px; max-width:760px; }
+  section { max-width:1100px; margin:0 auto; padding:24px 20px; }
+  h2 { font-size:20px; margin-bottom:6px; }
+  .hint { color:var(--muted); font-size:14px; margin-bottom:14px; }
+  #viewer-wrap { position:relative; background:#101216; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  #viewer { width:100%; height:560px; display:block; touch-action:none; }
+  #loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); background:#101216; font-size:15px; }
+  .views { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .views button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 16px; font-size:14px; cursor:pointer; }
+  .views button:hover, .views button.active { border-color:var(--accent); color:var(--accent); }
+  .specs { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .specs div { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 14px; font-size:14px; }
+  .specs b { color:var(--accent); }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-top:8px; }
+  figure { background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  figure img { width:100%; display:block; }
+  figcaption { padding:10px 12px; font-size:14px; }
+  figcaption span { color:var(--muted); }
+  .verdict { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; padding:14px 16px; margin-top:16px; font-size:15px; }
+  footer { max-width:1100px; margin:0 auto; padding:8px 20px 40px; color:var(--muted); font-size:13px; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>GIGABYTE ATOM <span class="sub">400G Switch</span> — 4 埠 400G 交換器 3D 模型</h1>
+  <span class="tag">主版本：AGY（Neon High）</span>
+  <p>以 GIGABYTE ATOM mini Rack 為設計語言的 4 埠 400G 交換器：霧面黑陽極鋁機身、前面板波浪百葉進氣格柵、燈號移到前面板，後面 4 × QSFP112 400G 埠。下方 3D 模型可直接拖曳旋轉、滾輪縮放。</p>
+</header>
+
+<section>
+  <h2>互動 3D 模型</h2>
+  <p class="hint">拖曳旋轉 · 滾輪縮放 · 右鍵平移 · 點下方按鈕切換視角</p>
+  <div id="viewer-wrap">
+    <canvas id="viewer"></canvas>
+    <div id="loading">模型載入中…</div>
+  </div>
+  <div class="views" id="viewBtns">
+    <button data-view="hero" class="active">Hero 正面</button>
+    <button data-view="front">前面板</button>
+    <button data-view="rear">後面</button>
+    <button data-view="top">俯視</button>
+    <button data-view="exploded">爆炸視角</button>
+  </div>
+  <div class="specs">
+    <div>尺寸 <b>150 × 210 × 50 mm</b></div>
+    <div>前面板 <b>波浪百葉 + 燈號 1–4 / PWR</b></div>
+    <div>後面 <b>4 × QSFP112 400G</b></div>
+    <div>管理 <b>RJ45 MGMT · 48V DC 盲插</b></div>
+    <div>散熱 <b>2 × Ø40mm 進氣風扇 + 鰭片散熱器</b></div>
+    <div>材質 <b>霧面黑陽極鋁（CC0 PBR）</b></div>
+  </div>
+</section>
+
+<section>
+  <h2>渲染圖 — AGY 主版本</h2>
+  <p class="hint">五張 1600×1200 最終渲染，FreeCAD 工程模型驗證 322/322 探測點，尺寸 150.00 × 210.00 × 50.00 mm</p>
+  <div class="gallery">
+    <figure><img src="renders/hero_front.png" alt="Hero 正面"><figcaption>Hero 正面 <span>— 波浪百葉、燈號、AI TOP</span></figcaption></figure>
+    <figure><img src="renders/front_panel.png" alt="前面板"><figcaption>前面板 <span>— 燈號 1–4 加 PWR，風扇透出格柵</span></figcaption></figure>
+    <figure><img src="renders/rear_quarter.png" alt="後面"><figcaption>後面 <span>— 4 × QSFP112、RJ45 MGMT、48V DC</span></figcaption></figure>
+    <figure><img src="renders/top_down.png" alt="俯視"><figcaption>俯視 <span>— 頂蓋散熱槽、AI TOP</span></figcaption></figure>
+    <figure><img src="renders/exploded.png" alt="爆炸圖"><figcaption>爆炸圖 <span>— 頂蓋、前板、雙風扇、鰭片散熱器</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Muse vs AGY — 五張並排比較</h2>
+  <p class="hint">左：Muse 版 · 右：AGY 版（主版本）。AGY 拿下 Hero、後面、俯視、爆炸圖；Muse 只贏前面板的波浪立體感。兩邊共同弱點是頂蓋仍有斑駁——市面上沒有真正的黑色陽極鋁 CC0 貼圖。</p>
+  <div class="gallery">
+    <figure><img src="compare/hero_front.png" alt="Hero 對比"><figcaption>Hero 對比 <span>— AGY 勝，黑最乾淨</span></figcaption></figure>
+    <figure><img src="compare/front_panel.png" alt="前面板對比"><figcaption>前面板對比 <span>— Muse 勝，波浪更立體</span></figcaption></figure>
+    <figure><img src="compare/rear_quarter.png" alt="後面對比"><figcaption>後面對比 <span>— AGY 勝（修黑後），Muse 頂蓋偏亮灰</span></figcaption></figure>
+    <figure><img src="compare/top_down.png" alt="俯視對比"><figcaption>俯視對比 <span>— AGY 勝，Muse 像花崗岩</span></figcaption></figure>
+    <figure><img src="compare/exploded.png" alt="爆炸圖對比"><figcaption>爆炸圖對比 <span>— AGY 勝，鰭片更密；Muse 風扇細節較多</span></figcaption></figure>
+  </div>
+  <div class="verdict">結論：以 AGY 版為主版本繼續。前面板波浪與風扇細節可參考 Muse 版做法；下一步若要再精修，優先處理頂蓋貼圖的斑駁。</div>
+</section>
+
+<footer>
+  模型來源：AGY（Google Antigravity，Gemini Neon High）獨立從需求文件重建；工程驗證 FreeCAD 322/322。材質為 CC0（ambientCG Metal046A / 048A / 050A、Poly Haven Studio Small 09 HDRI）。Muse 版僅作比較參考。部署於 Render 免費靜態站。
+</footer>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas = document.getElementById('viewer');
+const loading = document.getElementById('loading');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101216);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 10);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.target.set(0, 0.02, 0);
+controls.minDistance = 0.15;
+controls.maxDistance = 1.2;
+
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(0.4, 0.5, 0.5); scene.add(key);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.7); fill.position.set(-0.5, 0.2, -0.3); scene.add(fill);
+scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+
+const VIEWS = {
+  hero:     { pos:[0.30, 0.22, 0.36],  tgt:[0, 0.02, 0] },
+  front:    { pos:[0, 0.06, 0.55],     tgt:[0, 0.02, 0] },
+  rear:     { pos:[0.28, 0.18, -0.40], tgt:[0, 0.02, 0] },
+  top:      { pos:[0.001, 0.60, 0.001],tgt:[0, 0, 0] },
+  exploded: { pos:[-0.38, 0.26, 0.34], tgt:[0, 0.02, 0] }
+};
+let anim = null;
+function goView(name){
+  const v = VIEWS[name]; if(!v) return;
+  anim = { p0:camera.position.clone(), t0:controls.target.clone(),
+           p1:new THREE.Vector3(...v.pos), t1:new THREE.Vector3(...v.tgt), k:0 };
+  document.querySelectorAll('#viewBtns button').forEach(b=>b.classList.toggle('active', b.dataset.view===name));
+}
+document.getElementById('viewBtns').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(b) goView(b.dataset.view);
+});
+
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+
+new GLTFLoader().load('model/switch.glb', (g)=>{
+  const model = g.scene;
+  // centre the model on the origin (chassis centre)
+  const box = new THREE.Box3().setFromObject(model);
+  const c = box.getCenter(new THREE.Vector3());
+  model.position.sub(c); model.position.y += 0.025;
+  scene.add(model);
+  loading.style.display = 'none';
+  goView('hero');
+  resize();
+  renderer.setAnimationLoop(()=>{
+    if(anim){
+      anim.k = Math.min(1, anim.k + 0.04);
+      const e = 1 - Math.pow(1 - anim.k, 3);
+      camera.position.lerpVectors(anim.p0, anim.p1, e);
+      controls.target.lerpVectors(anim.t0, anim.t1, e);
+      if(anim.k >= 1) anim = null;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  });
+}, undefined, (err)=>{
+  loading.textContent = '模型載入失敗：' + err.message;
+});
+resize();
+</script>
+</body>
+</html>
