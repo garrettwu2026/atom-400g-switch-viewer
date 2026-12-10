@@ -16,9 +16,9 @@
   section { max-width:1100px; margin:0 auto; padding:24px 20px; }
   h2 { font-size:20px; margin-bottom:6px; }
   .hint { color:var(--muted); font-size:14px; margin-bottom:14px; }
-  #viewer-wrap { position:relative; background:#101216; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  #viewer-wrap { position:relative; background:#2e3138; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
   #viewer { width:100%; height:560px; display:block; touch-action:none; }
-  #loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); background:#101216; font-size:15px; }
+  #loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); background:#2e3138; font-size:15px; }
   .views { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .views button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 16px; font-size:14px; cursor:pointer; }
   .views button:hover, .views button.active { border-color:var(--accent); color:var(--accent); }
@@ -44,7 +44,7 @@
 
 <section>
   <h2>互動 3D 模型</h2>
-  <p class="hint">拖曳旋轉 · 滾輪縮放 · 右鍵平移 · 點下方按鈕切換視角</p>
+  <p class="hint">拖曳旋轉 · 滾輪縮放 · 右鍵平移 · 點下方按鈕切換視角；爆炸視角會把頂蓋、前面板、散熱器與雙風扇真的拆開，點其他視角自動合回去</p>
   <div id="viewer-wrap">
     <canvas id="viewer"></canvas>
     <div id="loading">模型載入中…</div>
@@ -113,10 +113,10 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = 1.6;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x101216);
+scene.background = new THREE.Color(0x30343c);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
@@ -128,20 +128,32 @@ controls.target.set(0, 0.02, 0);
 controls.minDistance = 0.15;
 controls.maxDistance = 1.2;
 
-const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(0.4, 0.5, 0.5); scene.add(key);
-const fill = new THREE.DirectionalLight(0xdfe8ff, 0.7); fill.position.set(-0.5, 0.2, -0.3); scene.add(fill);
-scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(0.4, 0.5, 0.5); scene.add(key);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 1.4); fill.position.set(-0.5, 0.2, -0.3); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 1.4); rim.position.set(-0.3, 0.45, -0.6); scene.add(rim);
+const under = new THREE.DirectionalLight(0xffffff, 0.8); under.position.set(0.2, -0.4, 0.4); scene.add(under);
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
 
 const VIEWS = {
   hero:     { pos:[0.30, 0.22, 0.36],  tgt:[0, 0.02, 0] },
   front:    { pos:[0, 0.06, 0.55],     tgt:[0, 0.02, 0] },
   rear:     { pos:[0.28, 0.18, -0.40], tgt:[0, 0.02, 0] },
   top:      { pos:[0.001, 0.60, 0.001],tgt:[0, 0, 0] },
-  exploded: { pos:[-0.38, 0.26, 0.34], tgt:[0, 0.02, 0] }
+  exploded: { pos:[-0.46, 0.30, 0.40], tgt:[0, 0.04, 0] }
 };
 let anim = null;
+let explodeK = 0, explodeTarget = 0;
+// Explodable assemblies (names verified in model/switch.glb). Front is +Z, top is +Y.
+const EXPLODE_OFFSETS = [
+  ['Asm_TopLid',     [0, 0.10, 0]],
+  ['Asm_FrontPanel', [0, 0, 0.13]],
+  ['Asm_Heatsink',   [0, 0.05, 0]],
+  ['Asm_IntakeFans', [0, 0.01, 0.07]]
+];
+let explodeParts = [];
 function goView(name){
   const v = VIEWS[name]; if(!v) return;
+  explodeTarget = (name === 'exploded') ? 1 : 0;
   anim = { p0:camera.position.clone(), t0:controls.target.clone(),
            p1:new THREE.Vector3(...v.pos), t1:new THREE.Vector3(...v.tgt), k:0 };
   document.querySelectorAll('#viewBtns button').forEach(b=>b.classList.toggle('active', b.dataset.view===name));
@@ -164,6 +176,10 @@ new GLTFLoader().load('model/switch.glb', (g)=>{
   const c = box.getCenter(new THREE.Vector3());
   model.position.sub(c); model.position.y += 0.025;
   scene.add(model);
+  explodeParts = EXPLODE_OFFSETS.map(([name, off])=>{
+    const obj = model.getObjectByName(name);
+    return obj ? { obj, base: obj.position.clone(), off: new THREE.Vector3(...off) } : null;
+  }).filter(Boolean);
   loading.style.display = 'none';
   goView('hero');
   resize();
@@ -174,6 +190,13 @@ new GLTFLoader().load('model/switch.glb', (g)=>{
       camera.position.lerpVectors(anim.p0, anim.p1, e);
       controls.target.lerpVectors(anim.t0, anim.t1, e);
       if(anim.k >= 1) anim = null;
+    }
+    if(Math.abs(explodeK - explodeTarget) > 0.001){
+      explodeK += (explodeTarget - explodeK) * 0.08;
+      if(Math.abs(explodeK - explodeTarget) < 0.001) explodeK = explodeTarget;
+      for(const p of explodeParts){
+        p.obj.position.copy(p.base).addScaledVector(p.off, explodeK);
+      }
     }
     controls.update();
     renderer.render(scene, camera);
