@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATOM 400G Switch — 互動 3D 展示</title>
+<title>ATOM 400G Switch — 互動 3D 展示（AGY v2 精修版）</title>
 <style>
   :root { --bg:#0d0e11; --panel:#16181d; --line:#262932; --text:#e8e9ec; --muted:#9aa0ab; --accent:#ff6a00; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -38,13 +38,13 @@
 <body>
 <header>
   <h1>GIGABYTE ATOM <span class="sub">400G Switch</span> — 4 埠 400G 交換器 3D 模型</h1>
-  <span class="tag">主版本：AGY（Neon High）</span>
-  <p>以 GIGABYTE ATOM mini Rack 為設計語言的 4 埠 400G 交換器：霧面黑陽極鋁機身、前面板波浪百葉進氣格柵、燈號移到前面板，後面 4 × QSFP112 400G 埠。下方 3D 模型可直接拖曳旋轉、滾輪縮放。</p>
+  <span class="tag">AGY v2 精修版（Skills 重建 · Round 2 精修 · Neon High）</span>
+  <p>以 GIGABYTE ATOM mini Rack 為設計語言的 4 埠 400G 交換器：霧面黑陽極鋁機身、前面板波浪百葉進氣格柵、燈號移到前面板，後面 4 × QSFP112 400G 埠。v2 以 Blender / FreeCAD skills 從頭重建，Round 2 精修再把前面板背景交界線、後板色差修掉，爆炸圖補上氣流箭頭、蓋螺絲、風扇線與 PCB 細節；頂蓋斑駁已修復（Metal027 / Metal050A 介電陽極模型，Base Color ~0.0085 線性、Metallic 0.0），FreeCAD 工程驗證 433/433。下方 3D 模型可直接拖曳旋轉、滾輪縮放。</p>
 </header>
 
 <section>
   <h2>互動 3D 模型</h2>
-  <p class="hint">拖曳旋轉 · 滾輪縮放 · 右鍵平移 · 點下方按鈕切換視角；爆炸視角會把頂蓋、前面板、散熱器與雙風扇真的拆開，點其他視角自動合回去</p>
+  <p class="hint">拖曳旋轉 · 滾輪縮放 · 右鍵平移 · 點下方按鈕切換視角；爆炸視角會把頂蓋、前面板、散熱器、雙風扇、PCB 與後方 I/O 真的拆開，點其他視角自動合回去（拆解距離取自 v2 模型 Frame 2）</p>
   <div id="viewer-wrap">
     <canvas id="viewer"></canvas>
     <div id="loading">模型載入中…</div>
@@ -62,37 +62,38 @@
     <div>後面 <b>4 × QSFP112 400G</b></div>
     <div>管理 <b>RJ45 MGMT · 48V DC 盲插</b></div>
     <div>散熱 <b>2 × Ø40mm 進氣風扇 + 鰭片散熱器</b></div>
-    <div>材質 <b>霧面黑陽極鋁（CC0 PBR）</b></div>
+    <div>材質 <b>霧面黑陽極鋁（Metal027 介電模型）</b></div>
+    <div>工程驗證 <b>FreeCAD 433/433</b></div>
   </div>
 </section>
 
 <section>
-  <h2>渲染圖 — AGY 主版本</h2>
-  <p class="hint">五張 1600×1200 最終渲染，FreeCAD 工程模型驗證 322/322 探測點，尺寸 150.00 × 210.00 × 50.00 mm</p>
+  <h2>渲染圖 — AGY v2 精修版（Round 2）</h2>
+  <p class="hint">五張 1600×1200 最終渲染，FreeCAD 工程模型驗證 433/433 探測點，尺寸 150.00 × 210.00 × 50.00 mm。Round 2 精修：前面板背景交界線已消除、後板與側牆同深霧黑、爆炸圖新增氣流箭頭與小零件（蓋螺絲、風扇線、PCB 走線與被動元件），風扇轂由亮銀白壓為深槍色；頂蓋斑駁已修復，全角度均勻霧黑。</p>
   <div class="gallery">
     <figure><img src="renders/hero_front.png" alt="Hero 正面"><figcaption>Hero 正面 <span>— 波浪百葉、燈號、AI TOP</span></figcaption></figure>
     <figure><img src="renders/front_panel.png" alt="前面板"><figcaption>前面板 <span>— 燈號 1–4 加 PWR，風扇透出格柵</span></figcaption></figure>
     <figure><img src="renders/rear_quarter.png" alt="後面"><figcaption>後面 <span>— 4 × QSFP112、RJ45 MGMT、48V DC</span></figcaption></figure>
-    <figure><img src="renders/top_down.png" alt="俯視"><figcaption>俯視 <span>— 頂蓋散熱槽、AI TOP</span></figcaption></figure>
-    <figure><img src="renders/exploded.png" alt="爆炸圖"><figcaption>爆炸圖 <span>— 頂蓋、前板、雙風扇、鰭片散熱器</span></figcaption></figure>
+    <figure><img src="renders/top_down.png" alt="俯視"><figcaption>俯視 <span>— 頂蓋散熱槽、AI TOP；斑駁已修復，全黑均勻</span></figcaption></figure>
+    <figure><img src="renders/exploded.png" alt="爆炸圖"><figcaption>爆炸圖 <span>— 頂蓋、PCB、雙風扇、鰭片散熱器；氣流箭頭、蓋螺絲、風扇線束與 PCB 細節</span></figcaption></figure>
   </div>
 </section>
 
 <section>
-  <h2>Muse vs AGY — 五張並排比較</h2>
-  <p class="hint">左：Muse 版 · 右：AGY 版（主版本）。AGY 拿下 Hero、後面、俯視、爆炸圖；Muse 只贏前面板的波浪立體感。兩邊共同弱點是頂蓋仍有斑駁——市面上沒有真正的黑色陽極鋁 CC0 貼圖。</p>
+  <h2>v2 精修前 vs 精修後（Round 2）— 五張前後並排比較</h2>
+  <p class="hint">左：v2 精修前 · 右：v2 精修後（Round 2）。精修重點：前面板背景交界線消除、後板拉回與側牆同深的霧黑、爆炸圖補上氣流箭頭與小零件、風扇轂壓暗；頂蓋維持均勻霧黑無退步。完整三方比較（Muse / AGY v1 / AGY v2）為 v2 4–1 勝 v1。</p>
   <div class="gallery">
-    <figure><img src="compare/hero_front.png" alt="Hero 對比"><figcaption>Hero 對比 <span>— AGY 勝，黑最乾淨</span></figcaption></figure>
-    <figure><img src="compare/front_panel.png" alt="前面板對比"><figcaption>前面板對比 <span>— Muse 勝，波浪更立體</span></figcaption></figure>
-    <figure><img src="compare/rear_quarter.png" alt="後面對比"><figcaption>後面對比 <span>— AGY 勝（修黑後），Muse 頂蓋偏亮灰</span></figcaption></figure>
-    <figure><img src="compare/top_down.png" alt="俯視對比"><figcaption>俯視對比 <span>— AGY 勝，Muse 像花崗岩</span></figcaption></figure>
-    <figure><img src="compare/exploded.png" alt="爆炸圖對比"><figcaption>爆炸圖對比 <span>— AGY 勝，鰭片更密；Muse 風扇細節較多</span></figcaption></figure>
+    <figure><img src="compare/hero_front.png" alt="Hero 對比"><figcaption>Hero 對比 <span>— 平手，無退步；背景漸層更柔</span></figcaption></figure>
+    <figure><img src="compare/front_panel.png" alt="前面板對比"><figcaption>前面板對比 <span>— 精修後勝，背景交界線消失、風扇轂壓暗</span></figcaption></figure>
+    <figure><img src="compare/rear_quarter.png" alt="後面對比"><figcaption>後面對比 <span>— 精修後勝，後板與側牆同深霧黑</span></figcaption></figure>
+    <figure><img src="compare/top_down.png" alt="俯視對比"><figcaption>俯視對比 <span>— 平手，無退步；頂蓋維持均勻霧黑</span></figcaption></figure>
+    <figure><img src="compare/exploded.png" alt="爆炸圖對比"><figcaption>爆炸圖對比 <span>— 精修後大勝，氣流箭頭、蓋螺絲、風扇線、PCB 細節</span></figcaption></figure>
   </div>
-  <div class="verdict">結論：以 AGY 版為主版本繼續。前面板波浪與風扇細節可參考 Muse 版做法；下一步若要再精修，優先處理頂蓋貼圖的斑駁。</div>
+  <div class="verdict">結論：Round 2 精修把 v2 剩下的三個小瑕疵都修掉了——前面板背景交界線、後板偏亮、爆炸圖缺箭頭與小零件——而且頂蓋沒有退步，依然是均勻霧黑。已知殘留小毛病：爆炸圖裡右邊風扇的線束被風扇殼擋住大半、RJ45 與 48V 被升起的散熱器遮掉一些、一支藍色箭頭剛好壓到 PCB 上的白字。互動 3D 檢視另有一點要注意：GLB 匯出無法保留絲印貼圖的混合節點，AI TOP 與前後標籤字樣只出現在上方渲染圖，3D 模型裡的頂蓋是乾淨素面。</div>
 </section>
 
 <footer>
-  模型來源：AGY（Google Antigravity，Gemini Neon High）獨立從需求文件重建；工程驗證 FreeCAD 322/322。材質為 CC0（ambientCG Metal046A / 048A / 050A、Poly Haven Studio Small 09 HDRI）。Muse 版僅作比較參考。部署於 Render 免費靜態站。
+  模型來源：AGY v2（Google Antigravity，Gemini Neon High）以 Blender / FreeCAD skills 從需求文件獨立重建，Round 2 精修；工程驗證 FreeCAD 433/433，尺寸 150.00 × 210.00 × 50.00 mm。材質為 CC0（ambientCG Metal027 微孔深色金屬 / Metal050A 拉絲鋁、Poly Haven Studio Small 09 HDRI）。互動 3D 檢視的 GLB 為求瀏覽器正確顯示，以直接接線的簡化材質匯出，絲印貼圖（AI TOP、前後標籤）僅見於渲染圖。GLB 深度實測 210.8 mm（後方 QSFP 保持架略微突出於機身背面，模型本身如此，CAD 本體仍為 150 × 210 × 50 mm）。
 </footer>
 
 <script type="importmap">
@@ -143,12 +144,33 @@ const VIEWS = {
 };
 let anim = null;
 let explodeK = 0, explodeTarget = 0;
-// Explodable assemblies (names verified in model/switch.glb). Front is +Z, top is +Y.
+// Explodable assemblies (v2 object names, verified in model/switch.glb).
+// Offsets are v2's own Frame 2 explode keyframes, converted Blender->Three.js
+// (Blender +Z up / front -Y  =>  Three +Y up / front +Z):
+//   TopLid +Z 0.116, Front -Y 0.108, Heatsink +Z 0.044,
+//   Fans -Y 0.054 +Z 0.004, PCB +Z 0.012, RearIO +Y 0.018 +Z 0.012.
+// v2 has no Asm_* empties (flat SM_* meshes), so the v1 group names are gone;
+// the viewer now moves the individual v2 parts, including PCB + rear I/O,
+// which v1's explode did not separate. Round 2 parts added: lid screws move
+// with the top lid, fan wire harnesses move with their fans.
 const EXPLODE_OFFSETS = [
-  ['Asm_TopLid',     [0, 0.10, 0]],
-  ['Asm_FrontPanel', [0, 0, 0.13]],
-  ['Asm_Heatsink',   [0, 0.05, 0]],
-  ['Asm_IntakeFans', [0, 0.01, 0.07]]
+  ['SM_Chassis_TopLid',    [0, 0.116, 0]],
+  ['SM_Lid_Screws',         [0, 0.116, 0]],
+  ['SM_Front_Bezel',       [0, 0, 0.108]],
+  ['SM_Front_OrangeAccent',[0, 0, 0.108]],
+  ['SM_Front_LED_Assembly',[0, 0, 0.108]],
+  ['SM_Heatsink_FinStack', [0, 0.044, 0]],
+  ['SM_Fan_Left',           [0, 0.004, 0.054]],
+  ['SM_Fan_Right',          [0, 0.004, 0.054]],
+  ['SM_Fan_Wire_Left',      [0, 0.004, 0.054]],
+  ['SM_Fan_Wire_Right',     [0, 0.004, 0.054]],
+  ['SM_Main_PCB',           [0, 0.012, 0]],
+  ['SM_QSFP112_Cage_1',    [0, 0.012, -0.018]],
+  ['SM_QSFP112_Cage_2',    [0, 0.012, -0.018]],
+  ['SM_QSFP112_Cage_3',    [0, 0.012, -0.018]],
+  ['SM_QSFP112_Cage_4',    [0, 0.012, -0.018]],
+  ['SM_RJ45_Jack',          [0, 0.012, -0.018]],
+  ['SM_Power_48V_BlindMate',[0, 0.012, -0.018]]
 ];
 let explodeParts = [];
 function goView(name){
