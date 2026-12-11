@@ -125,6 +125,8 @@ const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 10);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
+// 滾輪不縮放模型：滑過畫布時讓頁面正常捲動，模型只用拖曳旋轉＋視角按鈕。
+controls.enableZoom = false;
 controls.target.set(0, 0.02, 0);
 controls.minDistance = 0.15;
 controls.maxDistance = 1.2;
